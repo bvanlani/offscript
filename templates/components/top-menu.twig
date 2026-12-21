@@ -1,18 +1,23 @@
-<div class="top-menu">
-    <div class="menu-options">
+<div class="flex justify-between border-b-2 border-text/10 pb-4 text-text-secondary">
+    <a class="text-xl font-mono italic text-text flex items-center" href="index">offscript</a>
+
+    <div class="flex flex-col">
         {% if isLoggedIn %}
-            {% if nav == 'home' %}
-                <a href="index">Home</a>
-            {% else %}
-                <a href="list-posts">All posts</a>
-            {% endif %}
-            |
-            <a href="edit-post">New post</a>
-            |
-            Hello {{ username }}.
-            <a href="logout">Log out</a>
+            <p class="w-full text-end">hello <span class="text-accent italic">{{ username }}</span></p>  
+            <div class="flex gap-2">
+                {% if nav == 'home' %}
+                    <a class="link" href="index">home</a>
+                {% else %}
+                    <a class="link" href="list-posts">all posts</a>
+                {% endif %}
+                <p>·</p>
+                <a class="link" href="edit-post">new post</a>
+                <p>·</p>
+                <a class="link" href="logout">log out</a>
+            </div>
         {% else %}
-            <a href="login">Log in</a>
+            <p class="w-full text-end">welcome</span></p>
+            <a class="w-full text-end link" href="login">log in</a>
         {% endif %}
     </div>
 </div>

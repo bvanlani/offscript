@@ -3,26 +3,28 @@
     method="post"
     class="comment-list"
 >
-    <h3>{{ row.comment_count }} comments</h3>
-
-    {% for comment in comments %}
-        <div class="comment">
-            <div class="comment-meta">
-                Comment from <strong>
-                {{comment.name}}
-                </strong>on
-                {{comment.created_at | convertSqlDate}}
-                {% if isLoggedIn %}
-                    <input
-                        type="submit"
-                        name="delete-comment[{{ comment.id }}]"
-                        value="Delete"
-                    />
-                {% endif %}
+    <p class="text-2xl">Comments ({{ row.comment_count }})</p>
+    <div class="divide-y-2 divide-text/10 flex flex-col">
+        {% for comment in comments %}
+            <div class="comment py-4">
+                <div class="flex gap-4">
+                    <span class="font-bold">{{comment.name}}</span>
+                    <p>·</p>
+                    <p class="text-text-secondary font-mono">{{comment.created_at | convertSqlDate}}</p>
+                    {% if isLoggedIn %}
+                        <p>·</p>
+                        <input
+                            type="submit"
+                            name="delete-comment[{{ comment.id }}]"
+                            value="Delete"
+                            class="link hover:cursor-pointer"
+                        />
+                    {% endif %}
+                </div>
+                <div class="comment-body">
+                    {{comment.text | convertNewLinesToParagraphs | raw}}
+                </div>
             </div>
-            <div class="comment-body">
-                {{comment.text | convertNewLinesToParagraphs | raw}}
-            </div>
-        </div>
-    {% endfor %}
+        {% endfor %}
+    </div>
 </form>

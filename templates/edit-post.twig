@@ -1,48 +1,74 @@
 {% extends 'base.twig' %}
 
-{% block title %}Edit/Create Post{% endblock %}
+{% block title %}offscript: Edit/Create Post{% endblock %}
 
 {% block content %}
-        {% if isEdit %}
-            <h1>Edit Post</h1>
-        {% else %}
-            <h1>New Post</h1>
-        {% endif %}
-
+        <div class="pt-8 mb-4 border-b-2 border-text/10 flex justify-between">
+            <p class="text-xl font-mono text-text-secondary">
+                {% if isEdit %}
+                    Edit Post
+                {% else %}
+                    New Post
+                {% endif %}
+            </p>
+        </div>
         {% if errors %}
-            <div class="error box">
+            <div class="px-2 text-error bg-black/25">
                 <ul>
                     {% for error in errors %}
                         <li>{{ error }}</li>
                     {% endfor %}
                 </ul>
-            </div>
+            </div>            
         {% endif %}
 
-        <form method="post" class="post-form user-form">
-            <div>
-                <label for="post-title">Title:</label>
+        <form method="post" enctype="multipart/form-data" class="post-form user-form flex flex-col gap-8 pt-8">
+            <div class="flex flex-col font-mono">
+                <div class="flex justify-between text-base text-text-secondary">
+                    <label for="post-title">Title</label>
+                    <p>60 char max</p>
+                </div>
                 <input 
                     id="post-title"
                     name="post-title"
                     type="text"
                     value="{{ title }}"
                     maxlength="60"
+                    placeholder="A really cool and awesome title"
+                    class="bg-primary pt-2 border-b-2 border-text/10 text-5xl focus:border-accent transition-colors duration-500 placeholder-text-secondary"
                 />
             </div>
-            <div>
-                <label for="post-body">Body:</label>
+            <div class="flex flex-col font-mono">
+                <div class="flex justify-between text-base text-text-secondary">
+                    <label for="post-summary">Summary</label>
+                    <p>300 char max</p>
+                </div>
+                <textarea
+                    id="post-summary"
+                    name="post-summary"
+                    rows="4"
+                    maxlength="300"
+                    placeholder="A short description for the main page"
+                    class="bg-primary pt-2 border-b-2 border-text/10 text-xl text-text-secondary focus:border-accent transition-colors duration-500 placeholder-text-secondary"
+                >{{ summary }}</textarea>
+            </div>
+            <div class="flex flex-col font-mono gap-2">
+                <div class="flex justify-between text-base text-text-secondary">
+                    <label for="post-body">Body</label>
+                </div>
                 <textarea
                     id="post-body"
                     name="post-body"
                     rows="12"
                     cols="70"
+                    class="bg-primary p-2 border-2 border-solid border-text/10 focus:border-accent transition-colors duration-500"
                 >{{ body }}</textarea>
             </div>
-            <div>
+            <div class="flex gap-4 py-2 items-baseline">
                 <input
                     type="submit"
                     value="Save post"
+                    class="bg-primary px-2 hover:cursor-pointer border-2 border-solid border-text/20 link hover:border-accent transition-colors duration-500"
                 />
                 <a href="index">Cancel</a>
             </div>

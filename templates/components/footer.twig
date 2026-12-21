@@ -1,0 +1,13 @@
+<div class="flex justify-between border-t-2 border-text/10 py-8 mt-8 text-text-secondary font-mono">
+    <div>
+        <p><span class="italic">offscript: </span>small projects exploring the things I find interesting</p>
+        <p>built with PHP, SQLite, and Twig; styled with Tailwind</p>
+    </div>
+    <div class="font-default">
+        {% if isLoggedIn %}
+            <a class="link" href="logout">log out</a>
+        {% else %}
+            <a class="link" href="login">log in</a>
+        {% endif %}
+    </div>
+</div>

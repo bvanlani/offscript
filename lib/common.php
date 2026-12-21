@@ -89,7 +89,7 @@ function getSqlDateForNow(){
 function getAllPosts(PDO $pdo){
     $stmt = $pdo->query(
         'SELECT
-            id, title, created_at, body,
+            id, title, summary, created_at, updated_at, body,
             (SELECT COUNT(*) FROM comment WHERE comment.post_id = post.id) comment_count
         FROM
             post

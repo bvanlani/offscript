@@ -52,5 +52,6 @@ echo $twig->render('view-post.twig', [
     'row' => $row,
     'comments' => $comments,
     'postId' => $postId,
+    'errors' => $errors,
 ]);
 ?>

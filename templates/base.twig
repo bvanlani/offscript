@@ -2,26 +2,26 @@
 <html lang="en">
 <head>
     <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
-    <link rel="stylesheet" type="text/css" href="assets/main.css" />
+    <link rel="stylesheet" type="text/css" href="assets/output.css" />
 
     <title>{% block title %}??{% endblock %}</title>
 </head>
-<body>
+<body class="pt-8 px-96 pb-8 bg-background text-text font-default flex flex-col h-screen">
     <header>
         {% block header %}
             {% include 'components/top-menu.twig' %}
         {% endblock %}
     </header>
 
-    <main>
+    <main class="flex-1 w-full">
         {% block content %}
             {# Child templates will override this block #}
         {% endblock %}
     </main>
 
-    <footer>
+    <footer class="">
         {% block footer %}
-            <p>&copy; {{ "now" | date("Y") }} My Company</p>
+            {% include 'components/footer.twig' %}
         {% endblock %}
     </footer>
 

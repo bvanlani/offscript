@@ -5,20 +5,23 @@
  * 
  * @param PDO $pdo
  * @param string $title
+ * @param string $summary
+ * @param string $thumbnailAddress
+ * @param string $thumbnailCaption
  * @param string $body
  * @param int $userId
  * 
  * @return int
  */
-function addPost(PDO $pdo, $title, $body, $userId){
+function addPost(PDO $pdo, $title, $summary, $body, $userId){
     
     //Prepare the insert query
     $sql = "
         INSERT INTO
             post
-            (title, body, user_id, created_at)
+            (title, summary, body, user_id, created_at)
             VALUES
-            (:title, :body, :user_id, :created_at)
+            (:title, :summary, :body, :user_id, :created_at)
     ";
     $stmt = $pdo->prepare($sql);
     if($stmt === false){
@@ -29,6 +32,7 @@ function addPost(PDO $pdo, $title, $body, $userId){
     $result = $stmt->execute(
         array(
             'title' => $title,
+            'summary' => $summary,
             'body' => $body,
             'user_id' => $userId,
             'created_at' => getSqlDateForNow(),
@@ -46,12 +50,15 @@ function addPost(PDO $pdo, $title, $body, $userId){
  * 
  * @param PDO $pdo
  * @param string $title
+ * @param string $summary
+ * @param string $thumbnailAddress
+ * @param string $thumbnailCaption
  * @param string $body
  * @param int $postId
  * 
  * @return boolean
  */
-function editPost(PDO $pdo, $title, $body, $postId){
+function editPost(PDO $pdo, $title, $summary, $body, $postId){
     
     //Prepare the insert query
     $sql = "
@@ -59,7 +66,9 @@ function editPost(PDO $pdo, $title, $body, $postId){
             post
         SET
             title = :title,
-            body = :body
+            summary = :summary,
+            body = :body,
+            updated_at = :updated_at
         WHERE
             id = :post_id
     ";
@@ -72,8 +81,10 @@ function editPost(PDO $pdo, $title, $body, $postId){
     $result = $stmt->execute(
         array(
             'title' => $title,
+            'summary' => $summary,
             'body' => $body,
             'post_id' => $postId,
+            'updated_at' => getSqlDateForNow(),
         )
     );
     if($result === false){

@@ -27,14 +27,14 @@
                 <tr>
                     <td>
                         <a
-                            href="view-post?post_id=<?php echo $post['id']?>"
+                            href="view-post?post_id={{ post.id }}"
                         >{{ post.title }}</a>
                     </td>
                     <td>
                         {{ post.created_at }}
                     </td>
                     <td>
-                        {{post.commentCount}}
+                        {{post.comment_count}}
                     </td>
                     <td>
                         <a href="edit-post?post_id={{ post.id }}">Edit</a>

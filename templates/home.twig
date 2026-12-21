@@ -1,40 +1,72 @@
 {% extends 'base.twig' %}
 
-{% block title %}Home{% endblock %}
+{% block title %}offscript{% endblock %}
 
 {% block content %}
-    {% include 'components/title.twig' %}
     {% if notFound %}
-        <div class="error box">
-                Error: cannot find the requested blog post
+        <div class="text-error">
+                <p>Sorry, I couldn't find that one. I took you back to the homepage.</p>
+                <p>Please reach out if you think this is a mistake</p>
+        </div>
+    {% endif %}
+    <div class="text-2xl py-16 w-9/16">
+        <span class="font-mono italic">offscript</span> is a place for me to post my writeups on little passion projects of mine or whatever I'm finding interesting at the time
+    </div>
+    {% if posts[0] %}
+        <div class="border-y-2 border-text/10">
+            <div class="grid gap-16 pt-8 pb-24 grid-cols-12">
+                <div class="col-span-5 flex flex-col justify-between gap-8">
+                    <div class="font-mono text-sm flex gap-4">
+                        <p class="text-accent">Latest</p>
+                        <p>{{ posts[0].created_at | convertSqlDate}}</p>
+                        <p>Log {{ posts[0].id }}</p>
+                    </div>
+                    <div class="text-5xl font-mono text-balance">
+                        <a href="view-post?post_id={{ posts[0].id }}">{{ posts[0].title }}</a>
+                    </div>
+                    <div class="text-balance text-xl text-text-secondary">
+                        <p>{{ posts[0].summary }}</p>
+                    </div>
+                    <div>
+                        <a class="underline text-accent text-sm font-mono" href="view-post?post_id={{ posts[0].id }}">read more...</a>
+                    </div>
+                </div>
+                <div class="col-span-7 flex flex-col gap-4 justify-center">
+                    <div class="bg-text/10 p-3">
+                        <img class="w-full" src="./uploads/07527de66a6cfc2b43cc11c86b2219f1.jpg">
+                    </div>
+                    <p class="italic font-mono text-sm">Some thumbnail caption for the image</p>
+                </div>
+            </div>
+            <p class="pb-2 font-mono text-text-secondary">Archive</p>
         </div>
     {% endif %}
 
-    <div>
-        {% for post in posts %}
-            <div class="post-synopsis">
-                    <h2>
-                        {{ post.title }}
-                    </h2>
-                    <div class="meta">
-                        {{ post.created_at | convertSqlDate }}
-                        ({{ post.comment_count }} comments)
-                    </div>
-                    <p>
-                        {{ post.body }}
-                    </p>
-                    <div class="post-controls">
-                        <a 
-                            href="view-post?post_id={{ post.id }}"
-                        >Read More...</a>
+    <div class="divide-y-2 divide-text/10">
+        {% for post in posts[1:] %}
+            <div class="flex py-8">
+                <div class="flex flex-col w-1/6">
+                    <div class="bg-primary font-mono text-text-secondary">{{ post.created_at | convertSqlDate }}</div>
+                    <div class="text-text-secondary">
                         {% if isLoggedIn %}
-                            |
-                            <a
+                            <a 
+                                class="link"
                                 href="edit-post?post_id={{ post.id }}" 
-                            >Edit</a>
+                            >edit</a>
                         {% endif %}
                     </div>
                 </div>
+                
+                <div class="flex flex-col gap-2 max-w-5/6">
+                    <a 
+                        class="text-3xl link font-mono w-fit"
+                        href="view-post?post_id={{ post.id }}" 
+                    >{{ post.title }}</a>
+                    <p class="text-text-secondary">
+                        {{ post.summary }}
+                    </p>
+                </div>
+            </div>
         {% endfor %}
     </div>
 {% endblock %}

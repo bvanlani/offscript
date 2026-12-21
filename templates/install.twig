@@ -1,0 +1,38 @@
+{% extends 'base.twig' %}
+
+{% block header %}{% endblock %}
+{% block title %}Blog Installer{% endblock %}
+
+{% block content %}
+    {% if attempted %}
+        {% if error %}
+            <div class="error box">
+                {{ error }}
+            </div>
+        {% else %}
+            <div class="success box">
+                The database and demo data was created OK.
+
+                The new '{{ username }}' password is
+                <span class="install-password">{{ password }}</span>
+                (copy it to clipboard if you wish)
+            </div>
+
+            <p>
+                <a href="index">View the blog</a>,
+                or <a href="install">install again</a>.
+            </p>
+        {% endif %}
+    {% else %}
+        <p>Click the install button to reset the database.</p>
+        <form method="post">
+            <input
+                name="install"
+                type="submit"
+                value="Install"
+            />
+        </form>
+    {% endif %}
+{% endblock %}
+
+{% block footer %}{% endblock %}

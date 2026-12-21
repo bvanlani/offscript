@@ -2,6 +2,7 @@
 
 require_once 'lib/common.php';
 require_once 'lib/install.php';
+require_once 'lib/twig-bootstrap.php';
 
 // We store stuff in the session, to survive the redirect to self
 session_start();
@@ -45,53 +46,12 @@ if (isset($_SESSION['try-install'])){
     unset($_SESSION['password']);
     unset($_SESSION['try-install']);
 }
+
+echo $twig->render('install.twig', [
+    'attempted' => $attempted,
+    'error' => $error ?? null,
+    'username' => $username ?? null,
+    'password' => $password ?? null,
+]);
+
 ?>
-<html>
-    <head>
-        <title>Blog installer</title>
-        <?php require 'templates/head' ?>
-    </head>
-    <body>
-        <?php if ($attempted): ?>
-            <?php if ($error): ?>
-                <div class="error box">
-                    <?php echo $error ?>
-                </div>
-            <?php else: ?>
-                <div class="success box">
-                    The database and demo data was created OK.
-
-                    <?php //Report the counts for each table ?>
-                    <?php foreach (array('post', 'comment') as $tableName): ?>
-                        <?php if (isset($count[$tableName])): ?>
-                            <?php // Prints the count ?>
-                            <?php echo $count[$tableName] ?> new
-                            <?php // Prints the name of the thing ?>
-                            <?php echo $tableName ?>s
-                            were created.
-                        <?php endif ?>
-                    <?php endforeach ?>
-
-                    <?php //Report the new password ?>
-                    The new '<?php echo htmlEscape($username) ?>' password is
-                    <span class="install-password"><?php echo htmlEscape($password) ?></span>
-                    (copy it to clipboard if you wish)
-                </div>
-
-                <p>
-                    <a href="index">View the blog</a>,
-                    or <a href="install">install again</a>.
-                </p>
-            <?php endif ?>
-        <?php else: ?>
-            <p>Click the install button to reset the database.</p>
-            <form method="post">
-                <input
-                    name="install"
-                    type="submit"
-                    value="Install"
-                />
-            </form>
-        <?php endif ?>
-    </body>
-</html>

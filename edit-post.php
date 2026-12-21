@@ -12,7 +12,10 @@ if(!isLoggedIn()){
 }
 
 //Empty defaults
-$title = $body = '';
+$title = $body = $summary = '';
+
+//Allowed Image Types
+$TYPES = ['image/jpeg' => 'jpg', 'image/png' => 'png'];
 
 //Init the databse and get handle
 $pdo = getPDO();
@@ -23,6 +26,7 @@ if(isset($_GET['post_id'])){
     if($post){
         $postId = $_GET['post_id'];
         $title = $post['title'];
+        $summary = $post['summary'];
         $body = $post['body'];
     }
 }
@@ -38,6 +42,15 @@ if($_POST){
     if(strlen($title) > 60){
         $errors[] = 'The title cannot be longer than 60 characters';
     }
+
+    $summary = $_POST['post-summary'];
+    if(!$summary){
+        $errors[] = 'The post must have a summary';
+    }
+    if(strlen($summary) > 300){
+        $errors[] = 'The summary cannot be longer than 300 characters';
+    }
+
     $body = $_POST['post-body'];
     if(!$body){
         $errors[] = 'The post must have a body';
@@ -48,10 +61,10 @@ if($_POST){
 
         //Decide if we are editing or adding
         if($postId){
-            editPost($pdo, $title, $body, $postId);
+            editPost($pdo, $title, $summary, $body, $postId);
         }else{
             $userId = getAuthUserId($pdo);
-            $postId = addPost($pdo, $title, $body, $userId);
+            $postId = addPost($pdo, $title, $summary, $body, $userId);
 
             if($postId === false){
                 $errors[] = 'Post operation failed';
@@ -74,6 +87,7 @@ echo $twig->render('edit-post.twig', [
     'isEdit' => isset($_GET['post_id']),
     'errors' => $errors,
     'title' => $title,
+    'summary' => $summary,
     'body' => $body
 ]);
 

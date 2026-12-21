@@ -1,2 +1,5 @@
 .env
 /vendor/*
+/node_modules/*
+
+/data/data.sqlite

@@ -1,24 +1,35 @@
 {% extends 'base.twig' %}
 
-{% block title %}{{ row.title }}{% endblock %}
+{% block title %}offscript: {{ row.title }}{% endblock %}
 
 {% block content %}
-    {% include '/components/title.twig' %}
-    <div class="post">
-            <h2>
-                {{ row.title }}
-            </h2>
-            <div class="date">
-                {{ row.created_at | convertSqlDate }}
-            </div>
-            <p>
-                {{ row.body | markdown_to_html}}
-            </p>
+    <div class="flex flex-col w-5/6 gap-8 pt-8">
+        <a class="text-text-secondary font-mono underline" href="index">&lt; all logs</a>
+        <h2 class="text-6xl font-mono">
+            {{ row.title }}
+        </h2>
+        <div class="date font-mono text-text-secondary border-b-2 border-text/10">
+            Published {{ row.created_at | convertSqlDate }}
+            {% if row.updated_at %}
+            · Updated {{ row.updated_at | convertSqlDate }}
+            {% endif %}
         </div>
+        <div class="flex">
+            <article class="prose text-text max-w-full">
+                {{ row.body | markdown_to_html}}
+            </article>
+        </div>
+        <a class="text-text-secondary border-b-2 border-text/10 py-8 font-mono underline" href="index">&lt; all logs</a>
+
+        
         {% include '/components/list-comments.twig' %}
-        {% if isLoggedIn %}
-            {% include '/components/comment-form.twig' %}
-        {% else %}
-            <a href="login.php">Log in to comment</a>
-        {% endif %}
+        <div class="flex flex-col gap-4 border-t-2 border-text/10 pt-8">
+            {% if isLoggedIn %}
+                {% include '/components/comment-form.twig' %}
+            {% else %}
+                <a href="login">Log in to comment</a>
+            {% endif %}
+        </div>
+    </div>
+    
 {% endblock %}

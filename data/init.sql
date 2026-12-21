@@ -23,7 +23,7 @@ INSERT INTO
         username, password, access, created_at, is_enabled
     )
     VALUES(
-        "admin", "unhashed-password", 0, datetime('now', '-3 months'), 0
+        "admin", "unhashed-password", 0, datetime('now'), 0
     );
 
 DROP TABLE IF EXISTS post;
@@ -32,6 +32,7 @@ CREATE TABLE post (
     id INTEGER PRIMARY KEY NOT NULL,
     title VARCHAR NOT NULL,
     body MEDIUMTEXT NOT NULL,
+    summary MEDIUMTEXT NOT NULL,
     user_id INTEGER NOT NULL,
     created_at VARCHAR NOT NULL,
     updated_at VARCHAR,

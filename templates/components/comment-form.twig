@@ -1,7 +1,5 @@
-<hr />
-<?php if ($errors): ?>
 {% if errors %}
-    <div class="error box comment-margin">
+    <div class="text-error">
         <ul>
             {% for error in errors %}
                 <li>{{error}}</li>
@@ -9,25 +7,26 @@
         </ul>
     </div>
 {% endif %}
-<h3>Add your comment</h3>
+<p>Commenting as: <span class="font-bold">{{ username }}</span></p>
 <form 
     action="view-post?action=add-comment&amp;post_id={{postId}}"
     method="post" 
-    class="comment-form user-form"
+    class="comment-form user-form flex flex-col gap-4"
 >
     <div>
-        <label for="comment-text">
+        <label for="comment-text" class="sr-only">
             Comment:
         </label>
         <textarea
+            class="bg-text/10 p-2 w-full"
             id="comment-text"
             name="comment-text"
-            rows="8"
-            cols="70"
+            rows="5"
             maxlength="300"
+            placeholder="Leave a comment..."
         >{{ comment.text }}</textarea>
     </div>
     <div>
-        <input type="submit" value="Submit comment" />
+        <input type="submit" value="Submit comment" class="hover:cursor-pointer border-2 border-text/20 hover:border-accent transition-colors duration-500 px-2 link"/>
     </div>
 </form>

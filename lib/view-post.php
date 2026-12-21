@@ -131,7 +131,7 @@ function addCommentToPost(PDO $pdo, $postId, $userId, array $commentData){
             //Todo: This renders a database-level message to the user, fix this
             $errorInfo = $stmt->errorInfo();
             if($errorInfo){
-                $errros[] = $errorInfo[2];
+                $errors[] = $errorInfo[2];
             }
         }
     }
@@ -149,7 +149,7 @@ function getPostRow(PDO $pdo, $postId)
 {
     $stmt = $pdo->prepare(
         'SELECT
-            title, created_at, body,
+            title, summary, created_at, updated_at, body,
             (SELECT COUNT(*) FROM comment WHERE comment.post_id = post.id) comment_count
         FROM
             post
