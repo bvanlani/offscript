@@ -210,7 +210,7 @@ function login($username){
  * Logs the user out
  */
 function logout(){
-    unset($_SESSION['logged_in_username']);
+    session_unset();
 }
 
 /**
@@ -260,4 +260,14 @@ function getAuthUserId(PDO $pdo){
     );
 
     return $stmt->fetchColumn();
+}
+
+/*
+* Starts the client session and generates the csrf token
+*/
+function startSession(){
+    session_start();
+    if(empty($_SESSION['csrf'])){
+        $_SESSION['csrf'] = bin2hex(random_bytes(32));
+    }
 }

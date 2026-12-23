@@ -43,6 +43,7 @@ $config = [
 
 $environment = new League\CommonMark\Environment\Environment($config);
 $environment->addExtension(new League\CommonMark\Extension\CommonMark\CommonMarkCoreExtension());
+$environment->addExtension(new League\CommonMark\Extension\GithubFlavoredMarkdownExtension());
 $commonMarkConverter = new League\CommonMark\MarkdownConverter($environment);
 
 $markdownConverter = new Twig\Extra\Markdown\LeagueMarkdown($commonMarkConverter);

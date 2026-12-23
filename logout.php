@@ -1,7 +1,7 @@
 <?php
 require_once 'lib/common.php';
 
-session_start();
+startSession();
 logout();
 redirectAndExit('index');
 ?>

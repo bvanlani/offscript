@@ -2,7 +2,7 @@
 require_once 'lib/common.php';
 require_once 'lib/twig-bootstrap.php';
 
-session_start();
+startSession();
 
 //Connect to the database, run a query, handle errors
 $pdo = getPDO();

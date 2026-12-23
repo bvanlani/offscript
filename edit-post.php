@@ -4,7 +4,7 @@ require_once 'lib/edit-post.php';
 require_once 'lib/view-post.php';
 require_once 'lib/twig-bootstrap.php';
 
-session_start();
+startSession();
 
 //Don't let non-auth users see this screen
 if(!isLoggedIn()){
@@ -34,50 +34,52 @@ if(isset($_GET['post_id'])){
 //Handle the post operation here
 $errors = array();
 if($_POST){
-    //Validate these first
-    $title = $_POST['post-title'];
-    if(!$title){
-        $errors[] = 'The post must have a title';
-    }
-    if(strlen($title) > 60){
-        $errors[] = 'The title cannot be longer than 60 characters';
-    }
+    if(hash_equals($_POST['csrfToken'], $_SESSION['csrf'])){
+        //Validate these first
+        $title = $_POST['post-title'];
+        if(!$title){
+            $errors[] = 'The post must have a title';
+        }
+        if(strlen($title) > 60){
+            $errors[] = 'The title cannot be longer than 60 characters';
+        }
 
-    $summary = $_POST['post-summary'];
-    if(!$summary){
-        $errors[] = 'The post must have a summary';
-    }
-    if(strlen($summary) > 300){
-        $errors[] = 'The summary cannot be longer than 300 characters';
-    }
+        $summary = $_POST['post-summary'];
+        if(!$summary){
+            $errors[] = 'The post must have a summary';
+        }
+        if(strlen($summary) > 300){
+            $errors[] = 'The summary cannot be longer than 300 characters';
+        }
 
-    $body = $_POST['post-body'];
-    if(!$body){
-        $errors[] = 'The post must have a body';
-    }
+        $body = $_POST['post-body'];
+        if(!$body){
+            $errors[] = 'The post must have a body';
+        }
 
-    if(!$errors){
-        $pdo = getPDO();
+        if(!$errors){
+            $pdo = getPDO();
 
-        //Decide if we are editing or adding
-        if($postId){
-            editPost($pdo, $title, $summary, $body, $postId);
-        }else{
-            $userId = getAuthUserId($pdo);
-            $postId = addPost($pdo, $title, $summary, $body, $userId);
+            //Decide if we are editing or adding
+            if($postId){
+                editPost($pdo, $title, $summary, $body, $postId);
+            }else{
+                $userId = getAuthUserId($pdo);
+                $postId = addPost($pdo, $title, $summary, $body, $userId);
+
+                if($postId === false){
+                    $errors[] = 'Post operation failed';
+                }
+            }
 
             if($postId === false){
                 $errors[] = 'Post operation failed';
             }
         }
 
-        if($postId === false){
-            $errors[] = 'Post operation failed';
+        if(!$errors){
+            redirectAndExit('view-post?post_id=' . $postId);
         }
-    }
-
-    if(!$errors){
-        redirectAndExit('view-post?post_id=' . $postId);
     }
 }
 
@@ -88,7 +90,8 @@ echo $twig->render('edit-post.twig', [
     'errors' => $errors,
     'title' => $title,
     'summary' => $summary,
-    'body' => $body
+    'body' => $body,
+    'csrf' => $_SESSION['csrf'],
 ]);
 
 ?>

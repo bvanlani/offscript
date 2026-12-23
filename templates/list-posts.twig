@@ -12,6 +12,7 @@
     <p>You have {{ posts | length }} posts.</p>
 
     <form method="post">
+        <input type="hidden" name="csrfToken" value={{ csrf }}>
         <table id="post-list">
             <thead>
                 <tr>

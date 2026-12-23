@@ -1,6 +1,6 @@
 RewriteEngine on
 
-RewriteCond %{REQUEST_URI} ^/(data|lib|templates|vendor|assets)/
+RewriteCond %{REQUEST_URI} ^/(data|lib|templates|vendor|assets|uploads)/
 RewriteRule ^ - [L,R=404]
 
 RewriteCond %{REQUEST_FILENAME} !-f

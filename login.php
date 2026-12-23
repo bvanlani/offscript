@@ -9,7 +9,7 @@ if(version_compare(PHP_VERSION, '5.3.7') < 0){
     );
 }
 
-session_start();
+startSession();
 
 //If we're already logged in, go back home
 if(isLoggedIn()){
@@ -19,22 +19,24 @@ if(isLoggedIn()){
 //Handle the form posting
 $username = '';
 if($_POST){
-    
-    //Init the database
-    $pdo = getPDO();
+    if(hash_equals($_POST['csrfToken'], $_SESSION['csrf'])){
+        //Init the database
+        $pdo = getPDO();
 
-    //We redirect only if the password is correct
-    $username = $_POST['username'];
-    $ok = tryLogin($pdo, $username, $_POST['password']);
-    if($ok){
-        login($username);
-        redirectAndExit('index');
+        //We redirect only if the password is correct
+        $username = $_POST['username'];
+        $ok = tryLogin($pdo, $username, $_POST['password']);
+        if($ok){
+            login($username);
+            redirectAndExit('index');
+        }
     }
 }
 
 echo $twig->render('login.twig', [
     'isLoggedIn' => isLoggedIn(),
-    'username' => $username
+    'username' => $username,
+    'csrf' => $_SESSION['csrf'],
 ]);
 
 ?>

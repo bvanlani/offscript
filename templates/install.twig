@@ -26,6 +26,7 @@
     {% else %}
         <p>Click the install button to reset the database.</p>
         <form method="post">
+            <input type="hidden" name="csrfToken" value={{ csrf }}>
             <input
                 name="install"
                 type="submit"

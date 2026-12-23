@@ -3,7 +3,7 @@ require_once 'lib/common.php';
 require_once 'lib/view-post.php';
 require_once 'lib/twig-bootstrap.php';
 
-session_start();
+startSession();
 
 //Get the post ID
 if(isset($_GET['post_id'])){
@@ -25,17 +25,19 @@ if(!$row){
 
 $errors = null;
 if($_POST){
-    switch ($_GET['action']){
-        case 'add-comment':
-            $commentData = array(
-                'text' => $_POST['comment-text']
-            );
-            $errors = handleAddComment($pdo, $postId, $commentData);
-            break;
-        case 'delete-comment':
-            $deleteResponse = $_POST['delete-comment'];
-            handleDeleteComment($pdo, $postId, $deleteResponse);
-            break;
+    if (hash_equals($_SESSION['csrf'], $_POST['csrfToken'])){
+        switch ($_GET['action']){
+            case 'add-comment':
+                $commentData = array(
+                    'text' => $_POST['comment-text']
+                );
+                $errors = handleAddComment($pdo, $postId, $commentData);
+                break;
+            case 'delete-comment':
+                $deleteResponse = $_POST['delete-comment'];
+                handleDeleteComment($pdo, $postId, $deleteResponse);
+                break;
+        }
     }
 }
 else{
@@ -53,5 +55,6 @@ echo $twig->render('view-post.twig', [
     'comments' => $comments,
     'postId' => $postId,
     'errors' => $errors,
+    'csrf' => $_SESSION['csrf'],
 ]);
 ?>

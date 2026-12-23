@@ -5,29 +5,30 @@ require_once 'lib/install.php';
 require_once 'lib/twig-bootstrap.php';
 
 // We store stuff in the session, to survive the redirect to self
-session_start();
+startSession();
 
 // Only run the installer when we're responding to the form
 if ($_POST){
-    
-    //Here's the install
-    $pdo = getPDO();
-    list($rowCounts, $error) = installBlog($pdo);
+    if(hash_equals($_POST['csrfToken'], $_SESSION['csrf'])){
+        //Here's the install
+        $pdo = getPDO();
+        list($rowCounts, $error) = installBlog($pdo);
 
-    $password = '';
-    if(!$error){
-        $username = 'admin';
-        list($password, $error) = createUser($pdo, $username);
+        $password = '';
+        if(!$error){
+            $username = 'admin';
+            list($password, $error) = createUser($pdo, $username);
+        }
+
+        $_SESSION['count'] = $rowCounts;
+        $_SESSION['error'] = $error;
+        $_SESSION['username'] = $username;
+        $_SESSION['password'] = $password;
+        $_SESSION['try-install'] = true;
+
+        // ... and here we redirect from POST to GET
+        redirectAndExit('install');
     }
-
-    $_SESSION['count'] = $rowCounts;
-    $_SESSION['error'] = $error;
-    $_SESSION['username'] = $username;
-    $_SESSION['password'] = $password;
-    $_SESSION['try-install'] = true;
-
-    // ... and here we redirect from POST to GET
-    redirectAndExit('install');
 }
 
 // Let's see if we've just installed
@@ -52,6 +53,7 @@ echo $twig->render('install.twig', [
     'error' => $error ?? null,
     'username' => $username ?? null,
     'password' => $password ?? null,
+    'csrf' => $_SESSION['csrf'],
 ]);
 
 ?>
